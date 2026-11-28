@@ -1,12 +1,12 @@
 import { PictureList } from "../components/PictureList";
 import { ThemeToggle } from "../components/ThemeToggle";
-import { Sidebar } from "../components/Sidebar";
+import { Lightbox } from "../components/Lightbox";
 import { Footer } from "../components/Footer";
 import { Layout } from "../components/Layout";
 import { Picture } from "../types/picture";
 import { FiArrowUp } from "react-icons/fi";
 import Script from "next/script";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 // Next.js
 import { NextPage } from "next";
@@ -21,18 +21,9 @@ const Home: NextPage = () => {
     setOpened(true);
   };
 
-  const close = () => {
-    setOpened((prev) => !prev);
-  };
-
-  if (typeof window === "object") {
-    // https://dev.to/typicoul/fixing-next-js-referenceerror-document-is-not-defined-2jgi
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" || e.code === "Escape") {
-        close();
-      }
-    });
-  }
+  const close = useCallback(() => {
+    setOpened(false);
+  }, []);
 
   const description = "A collection of pictures I've taken.";
   const title = "Pics • Nicholas Njoki";
@@ -61,7 +52,7 @@ const Home: NextPage = () => {
         <meta property="og:description" content={description} />
       </Head>
       <Script async defer src="https://buttons.github.io/buttons.js" />
-      <Sidebar picture={picture} opened={opened} close={close} />
+      <Lightbox picture={picture} opened={opened} close={close} />
       <div className="absolute right-5 top-6 sm:right-8">
         <ThemeToggle />
       </div>

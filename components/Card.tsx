@@ -16,7 +16,7 @@ export const Card = ({ selected, picture, eager }: Props) => {
     saveAs(url, url.slice(6));
   };
 
-  // The detail sidebar is disabled on mobile (below the `sm` breakpoint).
+  // The enlarged view is disabled on mobile (below the `sm` breakpoint).
   const open = () => {
     if (
       typeof window !== "undefined" &&

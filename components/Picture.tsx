@@ -37,12 +37,14 @@ export const Picture = ({
 
   return (
     <Image
-      title={imageTitle}
-      className={`h-auto w-full ${className ?? ""}`}
+      // Enlarged view: as big as fits on screen, keeping the picture's shape.
+      // The 8rem leaves room for the button underneath and the margins.
+      className={`h-auto max-h-[calc(100dvh-8rem)] w-auto max-w-full shadow-2xl ${className ?? ""}`}
       alt={alt}
-      priority={true}
-      height={1000}
-      width={450}
+      loading="eager"
+      height={1600}
+      width={1200}
+      sizes="(max-width: 1024px) 100vw, 1024px"
       src={path}
     />
   );
