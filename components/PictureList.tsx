@@ -1,4 +1,3 @@
-import { PICTURES } from "../lib/pictures";
 import { Picture } from "../types/picture";
 import { Card } from "./Card";
 
@@ -7,14 +6,15 @@ import { Card } from "./Card";
 const EAGER_COUNT = 3;
 
 interface Props {
+  pictures: Picture[];
   selected: (picture: Picture) => void;
   close: () => void;
 }
 
-export const PictureList = ({ selected, close }: Props) => {
+export const PictureList = ({ pictures, selected, close }: Props) => {
   return (
     <div className="my-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      {PICTURES.map((picture, index) => (
+      {pictures.map((picture, index) => (
         <Card
           key={picture.id}
           selected={selected}

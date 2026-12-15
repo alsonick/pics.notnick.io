@@ -1,10 +1,12 @@
 import { PictureList } from "../components/PictureList";
-import { ThemeToggle } from "../components/ThemeToggle";
 import { Lightbox } from "../components/Lightbox";
+import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { Layout } from "../components/Layout";
 import { Picture } from "../types/picture";
 import { FiArrowUp } from "react-icons/fi";
+import { PICTURES } from "../lib/pictures";
+import { shuffle } from "../lib/shuffle";
 import Script from "next/script";
 import { useCallback, useState } from "react";
 
@@ -15,6 +17,7 @@ import Head from "next/head";
 const Home: NextPage = () => {
   const [picture, setPicture] = useState<Picture>();
   const [opened, setOpened] = useState(false);
+  const [pictures, setPictures] = useState(PICTURES);
 
   const selected = (picture: Picture) => {
     setPicture(picture);
@@ -53,9 +56,7 @@ const Home: NextPage = () => {
       </Head>
       <Script async defer src="https://buttons.github.io/buttons.js" />
       <Lightbox picture={picture} opened={opened} close={close} />
-      <div className="absolute right-5 top-6 sm:right-8">
-        <ThemeToggle />
-      </div>
+      <Nav onShuffle={() => setPictures((prev) => shuffle(prev))} />
       <header className="mt-20 sm:mt-28">
         <h1
           className="bg-linear-to-br from-zinc-900 to-zinc-500 bg-clip-text
@@ -68,9 +69,9 @@ const Home: NextPage = () => {
           {description}
         </p>
       </header>
-      <PictureList selected={selected} close={close} />
+      <PictureList pictures={pictures} selected={selected} close={close} />
       <button
-        className="group mb-8 inline-flex items-center gap-1.5 self-start text-sm
+        className="group mb-8 inline-flex items-center gap-2 self-start text-lg
         font-medium text-zinc-500 underline-offset-4 transition duration-300
         hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
         onClick={() =>
@@ -78,7 +79,7 @@ const Home: NextPage = () => {
         }
         title="Back to top"
       >
-        <FiArrowUp className="text-base transition-transform duration-300 group-hover:-translate-y-0.5" />
+        <FiArrowUp className="text-xl transition-transform duration-300 group-hover:-translate-y-0.5" />
         Back to top
       </button>
       <Footer />
