@@ -97,13 +97,6 @@ export const PICTURES: Picture[] = [
   {
     id: generateRandomId(),
     path: "/pics/picture14.jpg",
-    description: "My Gaming Setup.",
-    camera: "iPhone 15",
-    size: "177KB",
-  },
-  {
-    id: generateRandomId(),
-    path: "/pics/picture15.jpg",
     description: "An Empty Cinema.",
     camera: "iPhone 15",
     size: "1.2MB",
